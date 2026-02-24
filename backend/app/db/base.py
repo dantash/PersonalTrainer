@@ -1,15 +1,11 @@
-from sqlalchemy import create_engine
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import DeclarativeBase, Session
 
-DATABASE_URL = "sqlite:///./test.db"  # Replace with your actual database URL
 
-engine = create_engine(DATABASE_URL)
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+class Base(DeclarativeBase):
+    pass
 
-Base = declarative_base()
 
-def init_db():
-    import app.models.user
-    import app.models.workout
-    Base.metadata.create_all(bind=engine)
+def get_user_by_email(db: Session, email: str):
+    from app.models.user import User
+
+    return db.query(User).filter(User.email == email).first()

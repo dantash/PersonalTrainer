@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.pytype/
+.pyre/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Node
+node_modules/
+.npm/
+.yarn/
+.pnpm-store/
+
+# Logs
+*.log
+
+# Build outputs
+build/
+dist/
+
+# OS files
+.DS_Store

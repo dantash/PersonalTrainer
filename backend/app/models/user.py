@@ -1,19 +1,22 @@
-from sqlalchemy import Column, Integer, String, Float
-from sqlalchemy.ext.declarative import declarative_base
+from datetime import datetime
+from sqlalchemy import Column, Integer, String, Float, DateTime
 
-Base = declarative_base()
+from app.db.base import Base
+
 
 class User(Base):
-    __tablename__ = 'users'
+    __tablename__ = "users"
 
     id = Column(Integer, primary_key=True, index=True)
-    username = Column(String, unique=True, index=True)
-    email = Column(String, unique=True, index=True)
-    password_hash = Column(String)
-    height = Column(Float)
-    weight = Column(Float)
-    age = Column(Integer)
-    training_preferences = Column(String)  # e.g., "strength", "cardio", etc.
+    email = Column(String(255), unique=True, index=True, nullable=False)
+    password = Column(String(255), nullable=False)
 
-    def __repr__(self):
-        return f"<User(username={self.username}, email={self.email}, height={self.height}, weight={self.weight}, age={self.age})>"
+    height_cm = Column(Float, nullable=True)
+    weight_kg = Column(Float, nullable=True)
+    age = Column(Integer, nullable=True)
+    training_days = Column(String(255), nullable=True)
+    long_training_days = Column(String(255), nullable=True)
+    latest_race_modality = Column(String(64), nullable=True)
+    latest_race_performance = Column(String(255), nullable=True)
+
+    created_at = Column(DateTime, default=datetime.utcnow)

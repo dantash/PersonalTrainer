@@ -14,10 +14,10 @@ app.add_middleware(
 )
 
 # Include API routes
-app.include_router(auth.router, prefix="/auth", tags=["auth"])
-app.include_router(profiles.router, prefix="/profiles", tags=["profiles"])
-app.include_router(workouts.router, prefix="/workouts", tags=["workouts"])
-app.include_router(integrations.router, prefix="/integrations", tags=["integrations"])
+app.include_router(auth.router)
+app.include_router(profiles.router)
+app.include_router(workouts.router)
+app.include_router(integrations.router)
 
 @app.get("/")
 def read_root():

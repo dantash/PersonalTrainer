@@ -1,35 +1,37 @@
-from fastapi import APIRouter, HTTPException
-from app.schemas.user import UserProfileCreate, UserProfileUpdate, UserProfile
-from app.models.user import User
-from app.db.session import get_db
+from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-router = APIRouter()
+from app.core.security import get_current_user
+from app.db.session import get_db
+from app.models.user import User
+from app.schemas.user import ProfileUpdate
 
-@router.post("/profiles/", response_model=UserProfile)
-def create_profile(profile: UserProfileCreate, db: Session = next(get_db())):
-    db_user = User(**profile.dict())
-    db.add(db_user)
+router = APIRouter(prefix="/profiles", tags=["profiles"])
+
+
+@router.get("/me")
+def get_profile(user: User = Depends(get_current_user)):
+    return {
+        "email": user.email,
+        "height_cm": user.height_cm,
+        "weight_kg": user.weight_kg,
+        "age": user.age,
+        "training_days": user.training_days.split(",") if user.training_days else [],
+        "long_training_days": user.long_training_days.split(",") if user.long_training_days else [],
+        "latest_race_modality": user.latest_race_modality,
+        "latest_race_performance": user.latest_race_performance,
+    }
+
+
+@router.put("/me")
+def update_profile(payload: ProfileUpdate, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    user.height_cm = payload.height_cm
+    user.weight_kg = payload.weight_kg
+    user.age = payload.age
+    user.training_days = ",".join(payload.training_days)
+    user.long_training_days = ",".join(payload.long_training_days)
+    user.latest_race_modality = payload.latest_race_modality
+    user.latest_race_performance = payload.latest_race_performance
     db.commit()
-    db.refresh(db_user)
-    return db_user
-
-@router.get("/profiles/{user_id}", response_model=UserProfile)
-def get_profile(user_id: int, db: Session = next(get_db())):
-    db_user = db.query(User).filter(User.id == user_id).first()
-    if db_user is None:
-        raise HTTPException(status_code=404, detail="User not found")
-    return db_user
-
-@router.put("/profiles/{user_id}", response_model=UserProfile)
-def update_profile(user_id: int, profile: UserProfileUpdate, db: Session = next(get_db())):
-    db_user = db.query(User).filter(User.id == user_id).first()
-    if db_user is None:
-        raise HTTPException(status_code=404, detail="User not found")
-    
-    for key, value in profile.dict(exclude_unset=True).items():
-        setattr(db_user, key, value)
-    
-    db.commit()
-    db.refresh(db_user)
-    return db_user
+    db.refresh(user)
+    return {"updated": True}

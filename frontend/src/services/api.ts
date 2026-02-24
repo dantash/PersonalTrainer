@@ -1,41 +1,36 @@
-import axios from 'axios';
+import { api } from "../api";
 
-const API_BASE_URL = 'http://localhost:8000/api'; // Update with your backend URL
-
-// User Authentication
-export const login = async (credentials) => {
-    const response = await axios.post(`${API_BASE_URL}/auth/login`, credentials);
+export const login = async (credentials: { email: string; password: string }) => {
+    const response = await api.post("/auth/login", credentials);
     return response.data;
 };
 
-export const register = async (userData) => {
-    const response = await axios.post(`${API_BASE_URL}/auth/register`, userData);
+export const register = async (userData: { email: string; password: string }) => {
+    const response = await api.post("/auth/register", userData);
     return response.data;
 };
 
-// User Profiles
-export const getUserProfile = async (userId) => {
-    const response = await axios.get(`${API_BASE_URL}/profiles/${userId}`);
+export const getUserProfile = async () => {
+    const response = await api.get("/profiles/me");
     return response.data;
 };
 
-export const updateUserProfile = async (userId, profileData) => {
-    const response = await axios.put(`${API_BASE_URL}/profiles/${userId}`, profileData);
+export const updateUserProfile = async (profileData: any) => {
+    const response = await api.put("/profiles/me", profileData);
     return response.data;
 };
 
-// Workouts
 export const getWorkoutPlans = async () => {
-    const response = await axios.get(`${API_BASE_URL}/workouts`);
+    const response = await api.get("/workouts/plans");
     return response.data;
 };
 
-export const createWorkoutPlan = async (workoutData) => {
-    const response = await axios.post(`${API_BASE_URL}/workouts`, workoutData);
+export const createWorkoutPlan = async (workoutData: any) => {
+    const response = await api.post("/workouts/plans", workoutData);
     return response.data;
 };
 
-export const updateWorkoutPlan = async (workoutId, workoutData) => {
-    const response = await axios.put(`${API_BASE_URL}/workouts/${workoutId}`, workoutData);
+export const updateWorkoutPlan = async (workoutId: number) => {
+    const response = await api.patch(`/workouts/${workoutId}/complete`, {});
     return response.data;
 };

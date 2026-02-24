@@ -1,27 +1,24 @@
-from pydantic import BaseModel, EmailStr
-from typing import Optional
+from pydantic import BaseModel, Field
+
 
 class UserCreate(BaseModel):
-    email: EmailStr
-    password: str
-    height: Optional[float] = None
-    weight: Optional[float] = None
-    age: Optional[int] = None
-    training_preferences: Optional[str] = None
+    email: str
+    password: str = Field(min_length=6)
 
-class UserUpdate(BaseModel):
-    height: Optional[float] = None
-    weight: Optional[float] = None
-    age: Optional[int] = None
-    training_preferences: Optional[str] = None
 
-class UserResponse(BaseModel):
+class UserOut(BaseModel):
     id: int
-    email: EmailStr
-    height: Optional[float] = None
-    weight: Optional[float] = None
-    age: Optional[int] = None
-    training_preferences: Optional[str] = None
+    email: str
 
     class Config:
-        orm_mode = True
+        from_attributes = True
+
+
+class ProfileUpdate(BaseModel):
+    height_cm: float
+    weight_kg: float
+    age: int
+    training_days: list[str]
+    long_training_days: list[str]
+    latest_race_modality: str
+    latest_race_performance: str
