@@ -1,0 +1,21 @@
+[tool]
+name = "personal-trainer-app"
+version = "0.1.0"
+description = "A personal trainer application with AI-generated workout plans and health integrations."
+authors = ["Your Name <youremail@example.com>"]
+license = "MIT"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependencies]
+fastapi = "^0.68.0"
+uvicorn = "^0.15.0"
+pydantic = "^1.8.2"
+httpx = "^0.19.0"
+sqlalchemy = "^1.4.22"
+python-dotenv = "^0.19.0"
+passlib = "^1.7.4"
+requests = "^2.26.0"
+openai = "^0.11.3"

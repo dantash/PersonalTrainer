@@ -1,0 +1,10 @@
+Flask==2.1.1
+fastapi==0.75.0
+uvicorn==0.17.0
+pydantic==1.9.0
+requests==2.26.0
+python-dotenv==0.19.2
+sqlalchemy==1.4.27
+passlib==1.7.4
+httpx==0.21.1
+openai==0.11.3

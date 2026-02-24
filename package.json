@@ -1,0 +1,34 @@
+{
+  "name": "personal-trainer-app",
+  "version": "1.0.0",
+  "description": "A personal trainer application with AI-generated workout plans and health integrations.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/App.js",
+    "build": "webpack --mode production",
+    "test": "jest"
+  },
+  "dependencies": {
+    "react": "^17.0.2",
+    "react-dom": "^17.0.2",
+    "react-router-dom": "^5.2.0",
+    "axios": "^0.21.1",
+    "redux": "^4.1.0",
+    "react-redux": "^7.2.4"
+  },
+  "devDependencies": {
+    "typescript": "^4.3.5",
+    "webpack": "^5.51.1",
+    "webpack-cli": "^4.8.0",
+    "jest": "^27.0.6"
+  },
+  "keywords": [
+    "personal trainer",
+    "fitness",
+    "workout",
+    "health",
+    "AI"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}
